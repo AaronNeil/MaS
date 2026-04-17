@@ -19,8 +19,8 @@ A simple project that create histogram in Python visualizing 10 types of distrib
 
 ### Usage
 ```bash
-git clone
-cd
+git clone git@github.com:AaronNeil/MaS.git
+cd MaS
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt

@@ -2,104 +2,45 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-# TODO:
+distributions = ['Beta', 'Binomial', 'Exponential', 'Gamma', 'Lognormal', 'Normal', 'Poisson', 'Uniform', 'Triangular', 'Weibull']
+colors = ['crimson', 'gold', 'cornflowerblue', 'darkorange', 'limegreen', 'purple', 'coral', 'teal', 'salmon', 'navy']
+
+# NOTE:
 """
---o Exponential distribution 
-o Lognormal distribution
---o Normal distribution 
-o Gamma distribution
---o Poisson distribution 
-o Beta distribution
---o Binomial distribution 
-o Weibull distribution
-o Triangular distribution 
---o Uniform distribution
+beta looks bad (maybe wrong implementation or data sucks, still not sure)
+no weibull and triangular data yet
 """
-
-# Assumption of Steps
-"""
-get data from kaggle via api or smthng || Generate data via numpy
-turn data to csv and save it in src/.
-get data from csv and read data via panda
-show histogram via matplotlib using data from panda
-yipee output
-"""
-
-
-"""
-Sample usage of matplotlib:
-
-x = np.random.normal(170, 10, 250)
-
-plt.hist(x)
-plt.show()
-"""
-
-
-def exponential_distribution():
-    print("0")
-
-def lognormal_distribution():
-    print("1")
-
-def normal_distribution():
-    print("2")
-
-def gamma_distribution():
-    print("3")
-
-def poisson_distribution():
-    print("4")
-
-def beta_distribution():
-    print("5")
-
-def binomial_distribution():
-    print("6")
-
-def weibull_distribution():
-    print("7")
-
-def triangular_distribution():
-    print("8")
-
-def uniform_distribution():
-    print("9")
-
-
-#  check what distribution to show 
-def check_distribution(input):
-    match input:
-        case "0":
-            exponential_distribution()
-        case "1":
-            lognormal_distribution()
-        case "2":
-            normal_distribution()
-        case "3":
-            gamma_distribution()
-        case "4":
-            poisson_distribution()
-        case "5":
-            beta_distribution()
-        case "6":
-            binomial_distribution()
-        case "7":
-            weibull_distribution()
-        case "8":
-            triangular_distribution()
-        case "9":
-            uniform_distribution()
-        case _:
-            print("[ERROR] No match case found")
-
-
-
 
 def main():
-    user_input = input("Choose which distribution to show:\n[0]exponential\n[1]lognormal\n[2]normal\n[3]gamma\n[4]pisson\n[5]beta\n[6]binomial\n[7]weibull\n[8]triangular\n[9]uniform\n\n")
-    check_distribution(user_input)
-
+    df = pd.read_csv("data/combined_dataset.csv")
+    print(df.head())
+    while True:
+        user_input = input("\nChoose which distribution to show:\n[0] beta\t[1] binomial\t[2] exponential\n[3] gamma\t[4] lognormal\t[5] normal\n[6] poisson\t[7] uniform\t[8] triangular\n[9] weibull\t[q] quit\n")
+        if user_input.lower() == "q":
+            break
+        try:
+            num = int(user_input)
+            if (0 <= num <= 9):
+                data = df.iloc[:, num].dropna()
+                plt.figure(figsize=(12, 6))
+                if distributions[num] in ['Binomial', 'Poisson']:
+                    bins = np.arange(0, int(data.max()) + 2)
+                    plt.hist(data, bins=bins, density=True, color=colors[num], alpha=0.7, edgecolor='black')
+                elif distributions[num] == 'Beta':
+                    plt.hist(data, bins=25, density=True, color=colors[num], range=(0,1), alpha=0.7, edgecolor='black')
+                    plt.xlim(-0.05, 1.05)
+                else:
+                    plt.hist(data, bins='auto', density=True, color=colors[num], alpha=0.7, edgecolor='black')
+                plt.title(f'{distributions[num]} Distribution Histogram')
+                plt.xlabel('Value')
+                plt.ylabel('Density')
+                plt.tight_layout()
+                plt.grid(True, alpha=0.3)
+                plt.show()
+            else:
+                print("[ERROR] Enter 0-9 only")
+        except ValueError:
+            print("[ERROR] Invalid Input")
 
 
 if __name__=="__main__":
